@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>场外基金估值</title>
+    <link rel="stylesheet" href="/public/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <h1>场外基金估值</h1>
+          <div class="sub">数据源：天天基金估值（服务端拉取）</div>
+        </div>
+        <div class="status" id="status">未连接</div>
+      </header>
+
+      <section class="panel">
+        <div class="row">
+          <label for="symbols">基金代码（逗号/空格分隔，支持 004752）</label>
+          <textarea id="symbols" rows="2" spellcheck="false"></textarea>
+        </div>
+        <div class="row actions">
+          <button id="btnApply">应用</button>
+          <button id="btnDemo" class="secondary">示例</button>
+          <div class="hint" id="hint"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 180px">名称</th>
+              <th style="width: 100px">代码</th>
+              <th style="width: 90px" class="right">估值</th>
+              <th style="width: 110px" class="right">估值涨跌幅</th>
+              <th style="width: 110px" class="right">持仓推算</th>
+              <th style="width: 90px" class="right">覆盖率</th>
+              <th class="right">更新时间</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </section>
+
+      <section class="panel" id="detailPanel" style="display: none">
+        <div class="detailHeader">
+          <div class="detailTitle" id="detailTitle"></div>
+          <button id="btnCloseDetail" class="secondary">关闭</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>持仓</th>
+              <th style="width: 100px">代码</th>
+              <th style="width: 90px" class="right">占比</th>
+              <th style="width: 90px" class="right">现价</th>
+              <th style="width: 90px" class="right">涨跌幅</th>
+            </tr>
+          </thead>
+          <tbody id="detailBody"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <script src="/public/app.js"></script>
+  </body>
+</html>
